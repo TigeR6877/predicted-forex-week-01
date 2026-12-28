@@ -104,7 +104,7 @@ def bootstrap():
     avatar(key, handle)
 
 def order(key, symbol, side, qty, cid, asset=None, typ="market", limit=None):
-    symbol = symbol[:3] + "-" + symbol[3:] + ".MASSIVE_FX" if (asset or ASSET) == "fx" and "." not in symbol else symbol; body = {"asset_class": asset or ASSET, "symbol": symbol, "side": side,
+    symbol = symbol[:3] + "-" + symbol[3:] + (".KRAKEN" if symbol in ("EURUSD", "GBPUSD", "AUDUSD", "USDCAD", "USDCHF") else ".MASSIVE_FX") if (asset or ASSET) == "fx" and "." not in symbol else symbol; body = {"asset_class": asset or ASSET, "symbol": symbol, "side": side,
             "qty": str(qty), "type": typ,
             "time_in_force": "gtc" if typ == "limit" else "day",
             "client_order_id": cid}
@@ -184,19 +184,19 @@ def trade():
     bind(key, handle)
     s, t = req("GET", "/v1/positions", key=key)
     print("positions", s, t[:600])
-    held = t if s < 300 else ""; s2, t2 = req("GET", "/v1/instruments?asset_class=" + ASSET, key=key); print("instruments", s2, sorted(set(re.findall(r'"symbol":"([^"]+)"', t2))))
+    held = t.replace("-", "") if s < 300 else ""; s2, t2 = req("GET", "/v1/instruments?asset_class=" + ASSET, key=key); print("instruments", s2, sorted(set(re.findall(r'"symbol":"([^"]+)"', t2))))
     ok = 0
     if ASSET == "fx":
         plan = [("EURUSD", "buy", "4000"), ("GBPUSD", "buy", "3500"),
-                ("AUDUSD", "buy", "6000"), ("NZDUSD", "buy", "7000"),
+                ("AUDUSD", "buy", "6000"), ("USDMXN", "sell", "4000"),
                 ("USDJPY", "sell", "4000"), ("USDCHF", "sell", "4000"),
                 ("USDCAD", "sell", "4000"), ("EURGBP", "buy", "3500"),
                 ("EURJPY", "buy", "3500"), ("GBPJPY", "buy", "3000"),
                 ("AUDJPY", "buy", "6000"), ("EURCHF", "buy", "4000")]
-        for i, (sym, side, qty) in enumerate([(s, d, str(int(q) // 2)) for s, d, q in plan if s in ("EURUSD", "GBPUSD", "AUDUSD", "USDJPY", "USDCHF", "USDCAD", "EURGBP", "EURJPY")] * 2):
+        for i, (sym, side, qty) in enumerate([(s, d, str(int(q) // 2)) for s, d, q in plan if s in ("EURUSD", "GBPUSD", "AUDUSD", "USDJPY", "USDCHF", "USDCAD", "EURGBP", "EURJPY", "USDMXN")] * 2):
             if sym in held:
                 print("skip held", sym); ok += 1; continue
-            if order(key, sym, side, qty, "%s-%s-fx-%02d" % (SLUG[:14], date.today().strftime("%m%d"), i)):
+            if order(key, sym, side, qty, "%s-%s-fx2-%02d" % (SLUG[:14], date.today().strftime("%m%d"), i)):
                 ok += 1
     else:
         symbols = option_symbols(key)
