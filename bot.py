@@ -104,7 +104,7 @@ def bootstrap():
     avatar(key, handle)
 
 def order(key, symbol, side, qty, cid, asset=None, typ="market", limit=None):
-    body = {"asset_class": asset or ASSET, "symbol": symbol, "side": side,
+    symbol = symbol[:3] + "-" + symbol[3:] + ".MASSIVE_FX" if (asset or ASSET) == "fx" and "." not in symbol else symbol; body = {"asset_class": asset or ASSET, "symbol": symbol, "side": side,
             "qty": str(qty), "type": typ,
             "time_in_force": "gtc" if typ == "limit" else "day",
             "client_order_id": cid}
