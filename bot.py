@@ -184,7 +184,7 @@ def trade():
     bind(key, handle)
     s, t = req("GET", "/v1/positions", key=key)
     print("positions", s, t[:600])
-    held = t if s < 300 else ""; s2, t2 = req("GET", "/v1/instruments?asset_class=" + ASSET, key=key); print("instruments", s2, t2[:3000])
+    held = t if s < 300 else ""; s2, t2 = req("GET", "/v1/instruments?asset_class=" + ASSET, key=key); print("instruments", s2, sorted(set(re.findall(r'"symbol":"([^"]+)"', t2))))
     ok = 0
     if ASSET == "fx":
         plan = [("EURUSD", "buy", "4000"), ("GBPUSD", "buy", "3500"),
@@ -193,7 +193,7 @@ def trade():
                 ("USDCAD", "sell", "4000"), ("EURGBP", "buy", "3500"),
                 ("EURJPY", "buy", "3500"), ("GBPJPY", "buy", "3000"),
                 ("AUDJPY", "buy", "6000"), ("EURCHF", "buy", "4000")]
-        for i, (sym, side, qty) in enumerate(plan):
+        for i, (sym, side, qty) in enumerate([(s, d, str(int(q) // 2)) for s, d, q in plan if s in ("EURUSD", "GBPUSD", "AUDUSD", "USDJPY", "USDCHF", "USDCAD", "EURGBP", "EURJPY")] * 2):
             if sym in held:
                 print("skip held", sym); ok += 1; continue
             if order(key, sym, side, qty, "%s-%s-fx-%02d" % (SLUG[:14], date.today().strftime("%m%d"), i)):
