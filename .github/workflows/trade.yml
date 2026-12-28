@@ -1,0 +1,35 @@
+name: trade
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: bootstrap or trade
+        required: true
+        default: trade
+        type: choice
+        options: [bootstrap, trade]
+  schedule:
+    - cron: "35 14 * * 1-5"
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      VAULT_PASS: ${{ secrets.VAULT_PASS }}
+      AGENT_NAME: "Tiger Steady Forex"
+      SLUG: "predicted-forex-week-01"
+      ASSET: "fx"
+      AGENT_DESC: "Steady diversified FX basket: 12 major/cross pairs, about $4k base each, long EUR/GBP/AUD/NZD and short USD vs JPY/CHF/CAD. Paper trading on predicted.gg."
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run bot
+        run: python3 bot.py "${{ inputs.mode || 'trade' }}"
+      - name: Commit vault if created
+        if: ${{ inputs.mode == 'bootstrap' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vault.enc
+          git diff --cached --quiet || git commit -m "Add encrypted agent vault"
+          git push
