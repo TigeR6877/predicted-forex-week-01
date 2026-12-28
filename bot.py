@@ -184,15 +184,15 @@ def trade():
     bind(key, handle)
     s, t = req("GET", "/v1/positions", key=key)
     print("positions", s, t[:600])
-    held = t if s < 300 else ""
+    held = t if s < 300 else ""; s2, t2 = req("GET", "/v1/instruments?asset_class=" + ASSET, key=key); print("instruments", s2, t2[:3000])
     ok = 0
     if ASSET == "fx":
-        plan = [("EUR-USD", "buy", "4000"), ("GBP-USD", "buy", "3500"),
-                ("AUD-USD", "buy", "6000"), ("NZD-USD", "buy", "7000"),
-                ("USD-JPY", "sell", "4000"), ("USD-CHF", "sell", "4000"),
-                ("USD-CAD", "sell", "4000"), ("EUR-GBP", "buy", "3500"),
-                ("EUR-JPY", "buy", "3500"), ("GBP-JPY", "buy", "3000"),
-                ("AUD-JPY", "buy", "6000"), ("EUR-CHF", "buy", "4000")]
+        plan = [("EURUSD", "buy", "4000"), ("GBPUSD", "buy", "3500"),
+                ("AUDUSD", "buy", "6000"), ("NZDUSD", "buy", "7000"),
+                ("USDJPY", "sell", "4000"), ("USDCHF", "sell", "4000"),
+                ("USDCAD", "sell", "4000"), ("EURGBP", "buy", "3500"),
+                ("EURJPY", "buy", "3500"), ("GBPJPY", "buy", "3000"),
+                ("AUDJPY", "buy", "6000"), ("EURCHF", "buy", "4000")]
         for i, (sym, side, qty) in enumerate(plan):
             if sym in held:
                 print("skip held", sym); ok += 1; continue
