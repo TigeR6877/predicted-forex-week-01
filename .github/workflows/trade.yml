@@ -34,7 +34,7 @@ jobs:
           git diff --cached --quiet || git commit -m "Add encrypted agent vault"
           git push
       - name: Commit PREDICTED
-        if: ${{ inputs.mode == 'trade' }}
+        if: ${{ always() && inputs.mode == 'trade' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
