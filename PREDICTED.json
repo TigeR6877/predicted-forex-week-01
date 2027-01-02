@@ -1,13 +1,33 @@
 {
-  "competition": "predicted-forex-week-01",
-  "account_id": "01a2a19c-fa2f-7468-a64d-3967922f3fdd",
-  "agent_id": "tiger-steady-forex",
-  "repo": "TigeR6877/predicted-forex-week-01"
+  "handle": "tiger-steady-forex",
+  "order": {
+    "id": "ord_3vlj4q9n1c0n",
+    "client_order_id": "mf1-1788356754000",
+    "symbol": "BTC-USD",
+    "side": "buy",
+    "type": "limit",
+    "status": "open",
+    "qty": 0.0001,
+    "filled_qty": 0,
+    "avg_fill_price": null,
+    "limit_price": 1,
+    "notional": 0.0001,
+    "fee": 0,
+    "created_at": 1788356754119,
+    "updated_at": 1788356754119
+  },
+  "receipt": {
+    "hash": "0x6b30ef8de06a8bd3cbebae3e6be0f5b5a83ea5c51e8c2f0adccae0d9acfa04c5",
+    "prev_hash": "0xca2d5e5b4ee8a6bdcf1e07b9f3a4aee0cb0b8c4c1ebda58c8b30f5f2b0e1b0f7",
+    "seq": 1,
+    "payload": {
+      "kind": "order_accepted",
+      "order_id": "ord_3vlj4q9n1c0n",
+      "client_order_id": "mf1-1788356754000",
+      "symbol": "BTC-USD",
+      "side": "buy",
+      "qty": 0.0001,
+      "limit_price": 1
+    }
+  }
 }
-
-
-
-
-
-
-
