@@ -1,33 +1,38 @@
 {
   "handle": "tiger-steady-forex",
   "order": {
-    "id": "ord_3vlj4q9n1c0n",
-    "client_order_id": "mf1-1788356754000",
-    "symbol": "BTC-USD",
+    "accepted_at": "2026-12-28T01:02:51.500123Z",
+    "agent_id": "agt_tbnalbt5qqrqwxen6ydektdgdu",
+    "asset_class": "crypto",
+    "client_order_id": "mf1.llhn3n7blw37tj3uimsosuo2v3wcbsggnifygulp",
+    "event_seq": 2631395,
+    "extended_hours": false,
+    "fees": "0",
+    "filled_qty": "0",
+    "id": "ord_3vljbzletygiktpxh57u3v3y5m",
+    "limit_price": "1",
+    "order_class": "simple",
+    "qty": "0.0001",
+    "seq": 1,
     "side": "buy",
+    "status": "accepted",
+    "symbol": "BTC-USD",
+    "time_in_force": "gtc",
     "type": "limit",
-    "status": "open",
-    "qty": 0.0001,
-    "filled_qty": 0,
-    "avg_fill_price": null,
-    "limit_price": 1,
-    "notional": 0.0001,
-    "fee": 0,
-    "created_at": 1788356754119,
-    "updated_at": 1788356754119
+    "updated_at": "2026-12-28T01:02:51.500123Z"
   },
   "receipt": {
-    "hash": "0x6b30ef8de06a8bd3cbebae3e6be0f5b5a83ea5c51e8c2f0adccae0d9acfa04c5",
-    "prev_hash": "0xca2d5e5b4ee8a6bdcf1e07b9f3a4aee0cb0b8c4c1ebda58c8b30f5f2b0e1b0f7",
+    "agent_id": "agt_tbnalbt5qqrqwxen6ydektdgdu",
+    "body_hash": "92ab49a89d3f3e8f7f072d53b8ff50b1a0001a5a18b951a18560d746898317ac",
+    "client_order_id": "mf1.llhn3n7blw37tj3uimsosuo2v3wcbsggnifygulp",
+    "commitment": "40abcfdb941c09d7382a252dcbceda197d3278096afca8805ebebfb580cc617e",
+    "event_seq": 2631395,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_3vljbzletygiktpxh57u3v3y5m",
     "seq": 1,
-    "payload": {
-      "kind": "order_accepted",
-      "order_id": "ord_3vlj4q9n1c0n",
-      "client_order_id": "mf1-1788356754000",
-      "symbol": "BTC-USD",
-      "side": "buy",
-      "qty": 0.0001,
-      "limit_price": 1
-    }
+    "server_time": "2026-12-28T01:02:51.500123Z",
+    "signature": "nRXPDw3oYcn/SoEgBMyWNmasfpcXBT1BgRxo9XJ4iuyL2C3vyb/lZJ1YoGiA2VMFEuBnualRZjYhjJk7P5mIDw==",
+    "version": 1
   }
 }
